@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartNotes – Learn Smarter</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --purple: #5b1a8a;
+  --purple-light: #7c3aad;
+  --pink: #c0185a;
+  --pink-light: #e83e8c;
+  --green: #0d6e4e;
+  --green-light: #1a9e70;
+  --cream: #fff9f2;
+  --white: #ffffff;
+  --text: #2d1b3d;
+  --text-light: #6b4f7a;
+  --shadow: 0 8px 30px rgba(91,26,138,0.15);
+  --shadow-hover: 0 16px 50px rgba(91,26,138,0.25);
+  --radius: 18px;
+  --radius-sm: 10px;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* ========== SCROLLBAR ========== */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #f0e6ff; }
+::-webkit-scrollbar-thumb { background: var(--purple-light); border-radius: 4px; }
+
+/* ========== NAV ========== */
+nav {
+  position: fixed; top:0; width:100%; z-index:1000;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 2px 20px rgba(91,26,138,0.1);
+  padding: 0 2rem;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 70px;
+  animation: slideDown 0.6s ease forwards;
+}
+@keyframes slideDown { from { transform:translateY(-100%); opacity:0; } to { transform:translateY(0); opacity:1; } }
+
+.logo {
+  display:flex; align-items:center; gap:10px;
+  text-decoration:none;
+}
+.logo-icon {
+  width:44px; height:44px;
+  background: linear-gradient(135deg, var(--purple), var(--pink));
+  border-radius: 12px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:22px;
+  box-shadow: 0 4px 15px rgba(91,26,138,0.35);
+  transition: transform 0.3s ease;
+}
+.logo-icon:hover { transform: rotate(-8deg) scale(1.05); }
+.logo-text {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.6rem;
+  background: linear-gradient(135deg, var(--purple), var(--pink));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.nav-links { display:flex; gap:0.2rem; align-items:center; list-style:none; }
+.nav-links a {
+  display:flex; align-items:center; gap:6px;
+  text-decoration:none; color:var(--text-light);
+  font-weight:500; font-size:0.9rem;
+  padding: 8px 14px;
+  border-radius: 10px;
+  transition: all 0.25s ease;
+}
+.nav-links a:hover, .nav-links a.active {
+  background: linear-gradient(135deg, #f0e0ff, #ffe0f0);
+  color: var(--purple);
+}
+.nav-links a .nav-icon { font-size:1.1rem; }
+
+.hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; padding:5px; }
+.hamburger span { width:25px; height:3px; background:var(--purple); border-radius:2px; transition:0.3s; }
+
+/* ========== HERO ========== */
+#home {
+  min-height: 100vh;
+  padding: 90px 2rem 4rem;
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(160deg, #f9eeff 0%, #fff5f9 40%, #e8fff4 100%);
+}
+.hero-bg-shapes {
+  position:absolute; inset:0; pointer-events:none; overflow:hidden;
+}
+.shape {
+  position:absolute; border-radius:50%; opacity:0.12;
+  animation: floatShape 6s ease-in-out infinite alternate;
+}
+.shape-1 { width:400px;height:400px;background:var(--purple);top:-100px;right:-80px;animation-delay:0s; }
+.shape-2 { width:300px;height:300px;background:var(--pink);bottom:-50px;left:-60px;animation-delay:2s; }
+.shape-3 { width:200px;height:200px;background:var(--green);bottom:30%;right:10%;animation-delay:4s; }
+@keyframes floatShape { from { transform:translateY(0) scale(1); } to { transform:translateY(20px) scale(1.05); } }
+
+.hero-content {
+  display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:center;
+  max-width:1200px; width:100%; position:relative; z-index:1;
+}
+.hero-text { animation: fadeInLeft 0.8s ease forwards; }
+@keyframes fadeInLeft { from{opacity:0;transform:translateX(-40px)} to{opacity:1;transform:translateX(0)} }
+.hero-badge {
+  display:inline-flex; align-items:center; gap:8px;
+  background: linear-gradient(135deg, #f0dcff, #ffdcef);
+  color:var(--purple); font-size:0.8rem; font-weight:600;
+  padding:6px 16px; border-radius:20px;
+  margin-bottom:1.2rem;
+  border: 1px solid rgba(91,26,138,0.15);
+}
+.hero-h1 {
+  font-family:'Fredoka One', cursive;
+  font-size:clamp(2.2rem,5vw,3.8rem);
+  line-height:1.15;
+  margin-bottom:1.2rem;
+  color: var(--text);
+}
+.hero-h1 .highlight {
+  background: linear-gradient(135deg, var(--purple), var(--pink));
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+}
+.hero-p {
+  color: var(--text-light); font-size:1rem; line-height:1.8;
+  margin-bottom:2rem; max-width:500px;
+}
+.hero-btns { display:flex; gap:1rem; flex-wrap:wrap; }
+.btn {
+  display:inline-flex; align-items:center; gap:8px;
+  padding:14px 28px; border-radius:50px; font-weight:600;
+  font-size:0.95rem; text-decoration:none; border:none; cursor:pointer;
+  transition:all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  font-family:'Poppins',sans-serif;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--purple), var(--pink-light));
+  color:#fff; box-shadow:0 6px 25px rgba(91,26,138,0.35);
+}
+.btn-primary:hover { transform:translateY(-3px) scale(1.02); box-shadow:0 12px 35px rgba(91,26,138,0.45); }
+.btn-secondary {
+  background:#fff; color:var(--purple);
+  border:2px solid rgba(91,26,138,0.25);
+}
+.btn-secondary:hover { border-color:var(--purple); background:#f8f0ff; transform:translateY(-2px); }
+
+.hero-visual {
+  display:flex; justify-content:center; align-items:center;
+  animation: fadeInRight 0.8s ease 0.3s forwards; opacity:0;
+}
+@keyframes fadeInRight { from{opacity:0;transform:translateX(40px)} to{opacity:1;transform:translateX(0)} }
+.hero-img-card {
+  width:100%; max-width:450px;
+  background:#fff; border-radius:24px;
+  box-shadow: var(--shadow);
+  overflow:hidden;
+  transition: transform 0.4s ease;
+}
+.hero-img-card:hover { transform:translateY(-8px) rotate(1deg); }
+.hero-illustration {
+  width:100%; height:320px;
+  background: linear-gradient(135deg, #f0e0ff 0%, #ffe0f0 50%, #e0fff0 100%);
+  display:flex; align-items:center; justify-content:center;
+  font-size:120px; position:relative; overflow:hidden;
+}
+.hero-illustration::before {
+  content:''; position:absolute; inset:0;
+  background: radial-gradient(circle at 30% 30%, rgba(91,26,138,0.08) 0%, transparent 60%),
+              radial-gradient(circle at 70% 70%, rgba(192,24,90,0.08) 0%, transparent 60%);
+}
+.notebook-svg { width:280px; height:280px; }
+.hero-card-text { padding:1.5rem; text-align:center; }
+.hero-card-text h3 { font-family:'Fredoka One',cursive; color:var(--purple); font-size:1.2rem; margin-bottom:0.3rem; }
+.hero-card-text p { font-size:0.85rem; color:var(--text-light); }
+
+.stats-row {
+  display:flex; gap:2rem; margin-top:2.5rem; flex-wrap:wrap;
+}
+.stat { text-align:center; }
+.stat-num { font-family:'Fredoka One',cursive; font-size:2rem; background:linear-gradient(135deg,var(--purple),var(--pink)); -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text; }
+.stat-label { font-size:0.75rem; color:var(--text-light); font-weight:500; }
+
+/* ========== SECTIONS COMMON ========== */
+section { padding:5rem 2rem; }
+.container { max-width:1200px; margin:0 auto; }
+.section-tag {
+  display:inline-block;
+  font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:2px;
+  padding:5px 14px; border-radius:20px; margin-bottom:0.8rem;
+}
+.section-title {
+  font-family:'Fredoka One',cursive;
+  font-size:clamp(1.8rem,4vw,2.8rem);
+  margin-bottom:1rem; line-height:1.2;
+}
+.section-sub { color:var(--text-light); font-size:1rem; line-height:1.7; max-width:600px; }
+.section-header { margin-bottom:3rem; }
+
+/* ========== ABOUT ========== */
+#about { background:#fff; }
+.about-tag { background:#f0e0ff; color:var(--purple); }
+.about-grid { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:center; }
+.about-visual { position:relative; }
+.about-main-img {
+  width:100%; border-radius:24px;
+  background: linear-gradient(135deg, #e8d5ff, #ffd5e8);
+  height:380px; display:flex; align-items:center; justify-content:center;
+  font-size:100px; box-shadow:var(--shadow);
+  position:relative; overflow:hidden;
+}
+.about-main-img::after {
+  content:''; position:absolute; inset:0;
+  background: linear-gradient(135deg, rgba(91,26,138,0.05) 0%, transparent 100%);
+}
+.about-float-card {
+  position:absolute; bottom:-20px; right:-20px;
+  background:#fff; border-radius:16px; padding:1rem 1.5rem;
+  box-shadow:var(--shadow); border:1px solid #f0e0ff;
+  display:flex; align-items:center; gap:10px;
+  animation: floatCard 3s ease-in-out infinite alternate;
+}
+@keyframes floatCard { from{transform:translateY(0)} to{transform:translateY(-8px)} }
+.about-float-card .icon { font-size:1.8rem; }
+.about-float-card h4 { font-size:0.85rem; font-weight:600; color:var(--purple); }
+.about-float-card p { font-size:0.75rem; color:var(--text-light); }
+
+.about-services { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-top:2rem; }
+.service-card {
+  background: linear-gradient(135deg, var(--cream), #fff);
+  border:1px solid rgba(91,26,138,0.1);
+  border-radius:var(--radius-sm); padding:1.2rem;
+  transition:all 0.3s ease;
+}
+.service-card:hover { transform:translateY(-4px); box-shadow:var(--shadow); border-color:var(--purple-light); }
+.service-icon { font-size:2rem; margin-bottom:0.5rem; }
+.service-card h4 { font-size:0.9rem; font-weight:600; color:var(--text); margin-bottom:0.3rem; }
+.service-card p { font-size:0.8rem; color:var(--text-light); line-height:1.5; }
+
+/* ========== SUBJECTS ========== */
+#subjects { background: linear-gradient(135deg, #fdf6ff 0%, #fff5fb 100%); }
+.subj-tag { background:#ffe0f0; color:var(--pink); }
+.subjects-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:1.2rem; }
+.subj-card {
+  background:#fff; border-radius:var(--radius); padding:1.5rem;
+  text-align:center; border:1px solid rgba(91,26,138,0.08);
+  box-shadow:0 4px 15px rgba(91,26,138,0.06);
+  transition:all 0.3s cubic-bezier(0.175,0.885,0.32,1.275);
+  cursor:default;
+}
+.subj-card:hover {
+  transform:translateY(-8px) scale(1.02);
+  box-shadow:var(--shadow-hover);
+  border-color:var(--purple-light);
+}
+.subj-card:nth-child(odd) .subj-icon-bg { background: linear-gradient(135deg,#f0e0ff,#ffe0f0); }
+.subj-card:nth-child(even) .subj-icon-bg { background: linear-gradient(135deg,#e0fff0,#e0f0ff); }
+.subj-icon-bg {
+  width:60px; height:60px; border-radius:16px; margin:0 auto 1rem;
+  display:flex; align-items:center; justify-content:center; font-size:1.8rem;
+}
+.subj-card h3 { font-size:0.95rem; font-weight:600; color:var(--text); margin-bottom:0.4rem; }
+.subj-card p { font-size:0.75rem; color:var(--text-light); }
+.chem-subtopics { margin-top:0.6rem; display:flex; flex-direction:column; gap:3px; }
+.chem-pill { font-size:0.7rem; background:#f0e0ff; color:var(--purple); padding:2px 10px; border-radius:10px; display:inline-block; }
+
+/* ========== LANGUAGES ========== */
+#languages { background:#fff; }
+.lang-tag { background:#e0fff0; color:var(--green); }
+.languages-layout { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:center; }
+.lang-visual {
+  background: linear-gradient(135deg, #e0fff0, #e0f0ff);
+  border-radius:24px; height:350px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:100px; box-shadow:var(--shadow);
+  position:relative; overflow:hidden;
+}
+.lang-grid { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-top:1.5rem; }
+.lang-card {
+  background: linear-gradient(135deg, #f6f0ff, #fff5f9);
+  border:1px solid rgba(91,26,138,0.1);
+  border-radius:16px; padding:1.5rem; text-align:center;
+  transition:all 0.3s ease;
+}
+.lang-card:hover { transform:scale(1.05); box-shadow:var(--shadow); }
+.lang-flag { font-size:2.5rem; margin-bottom:0.6rem; }
+.lang-card h3 { font-family:'Fredoka One',cursive; font-size:1.1rem; color:var(--purple); margin-bottom:0.2rem; }
+.lang-card p { font-size:0.75rem; color:var(--text-light); }
+.delivery-badge {
+  display:inline-flex; align-items:center; gap:8px;
+  background: linear-gradient(135deg, #e0fff0, #d0f5e8);
+  color:var(--green); font-size:0.85rem; font-weight:600;
+  padding:10px 20px; border-radius:20px; margin-top:1.5rem;
+  border:1px solid rgba(13,110,78,0.2);
+}
+
+/* ========== CONTACT ========== */
+#contact { background: linear-gradient(135deg, #fdf6ff 0%, #fff5fb 100%); }
+.contact-tag { background:#ffe0f0; color:var(--pink); }
+.contact-layout { display:grid; grid-template-columns:1fr 1.4fr; gap:4rem; align-items:start; }
+.contact-info-card {
+  background:#fff; border-radius:var(--radius); padding:2rem;
+  box-shadow:var(--shadow); border:1px solid rgba(91,26,138,0.08);
+}
+.contact-email-box {
+  background: linear-gradient(135deg, #f0e0ff, #ffe0f0);
+  border-radius:var(--radius-sm); padding:1.2rem 1.5rem;
+  display:flex; align-items:center; gap:12px; margin:1.5rem 0;
+  border:1px solid rgba(91,26,138,0.15);
+}
+.contact-email-box .icon { font-size:1.5rem; }
+.contact-email-box a { color:var(--purple); font-weight:600; text-decoration:none; font-size:0.95rem; }
+.contact-email-box a:hover { text-decoration:underline; }
+.contact-details { display:flex; flex-direction:column; gap:0.8rem; margin-top:1rem; }
+.detail-item { display:flex; align-items:center; gap:10px; font-size:0.9rem; color:var(--text-light); }
+
+.contact-form-card {
+  background:#fff; border-radius:var(--radius); padding:2rem;
+  box-shadow:var(--shadow); border:1px solid rgba(91,26,138,0.08);
+}
+.contact-form-card h3 { font-family:'Fredoka One',cursive; font-size:1.4rem; color:var(--text); margin-bottom:1.5rem; }
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+.form-group { margin-bottom:1.2rem; }
+.form-group label { display:block; font-size:0.85rem; font-weight:500; color:var(--text); margin-bottom:6px; }
+.form-group input, .form-group textarea, .form-group select {
+  width:100%; padding:12px 16px; border-radius:var(--radius-sm);
+  border:1.5px solid rgba(91,26,138,0.15); font-family:'Poppins',sans-serif;
+  font-size:0.9rem; color:var(--text); background:#fafafa;
+  transition:all 0.25s ease; outline:none; resize:none;
+}
+.form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+  border-color:var(--purple-light); background:#fff;
+  box-shadow:0 0 0 4px rgba(91,26,138,0.08);
+}
+.form-group textarea { height:110px; }
+#successMsg {
+  display:none; background: linear-gradient(135deg, #e0fff0, #d0f5e8);
+  color:var(--green); border-radius:var(--radius-sm); padding:1rem 1.5rem;
+  margin-top:1rem; font-weight:500; font-size:0.9rem;
+  border:1px solid rgba(13,110,78,0.2); text-align:center;
+}
+
+/* ========== WORK ========== */
+#work { background:#fff; }
+.work-tag { background:#f0e0ff; color:var(--purple); }
+.work-filter { display:flex; gap:0.6rem; flex-wrap:wrap; margin-bottom:2rem; }
+.filter-btn {
+  padding:8px 20px; border-radius:20px; font-size:0.85rem; font-weight:500;
+  border:1.5px solid rgba(91,26,138,0.2); background:transparent; cursor:pointer;
+  color:var(--text-light); transition:all 0.25s ease; font-family:'Poppins',sans-serif;
+}
+.filter-btn.active, .filter-btn:hover {
+  background: linear-gradient(135deg, var(--purple), var(--pink-light));
+  color:#fff; border-color:transparent;
+}
+.work-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:1.5rem; }
+.work-card {
+  background:var(--cream); border-radius:var(--radius);
+  overflow:hidden; border:1px solid rgba(91,26,138,0.08);
+  box-shadow:0 4px 15px rgba(91,26,138,0.06);
+  transition:all 0.3s ease;
+}
+.work-card:hover { transform:translateY(-6px); box-shadow:var(--shadow); }
+.work-img {
+  height:160px; display:flex; align-items:center; justify-content:center;
+  font-size:4rem; position:relative;
+}
+.work-img-notes { background: linear-gradient(135deg,#f0e0ff,#ffe0f0); }
+.work-img-slides { background: linear-gradient(135deg,#e0f0ff,#e0fff0); }
+.work-img-pictographs { background: linear-gradient(135deg,#fff0e0,#ffe0f0); }
+.work-body { padding:1.2rem; }
+.work-cat {
+  font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:1px;
+  padding:3px 10px; border-radius:10px; display:inline-block; margin-bottom:0.6rem;
+}
+.cat-notes { background:#f0e0ff; color:var(--purple); }
+.cat-slides { background:#e0f0ff; color:#1a5fa3; }
+.cat-pictographs { background:#fff0e0; color:#a35e1a; }
+.work-body h4 { font-weight:600; font-size:0.95rem; margin-bottom:0.4rem; color:var(--text); }
+.work-body p { font-size:0.8rem; color:var(--text-light); line-height:1.5; }
+.work-empty { text-align:center; padding:4rem 2rem; color:var(--text-light); grid-column:1/-1; }
+.work-empty .empty-icon { font-size:4rem; margin-bottom:1rem; }
+
+/* ========== ADMIN ========== */
+#adminSection { display:none; background: linear-gradient(135deg,#2d1b3d,#5b1a8a); padding:4rem 2rem; }
+.admin-container { max-width:900px; margin:0 auto; }
+.admin-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:2rem; }
+.admin-header h2 { font-family:'Fredoka One',cursive; color:#fff; font-size:1.8rem; }
+.admin-user { display:flex; align-items:center; gap:10px; color:rgba(255,255,255,0.8); font-size:0.9rem; }
+.admin-user .avatar { width:36px;height:36px; border-radius:50%; background:linear-gradient(135deg,var(--pink),var(--purple)); display:flex;align-items:center;justify-content:center; font-size:1.1rem; }
+
+.admin-form {
+  background:rgba(255,255,255,0.08); border-radius:var(--radius);
+  padding:2rem; border:1px solid rgba(255,255,255,0.15); margin-bottom:2rem;
+  backdrop-filter:blur(10px);
+}
+.admin-form h3 { color:#fff; font-family:'Fredoka One',cursive; font-size:1.3rem; margin-bottom:1.5rem; }
+.admin-form .form-group label { color:rgba(255,255,255,0.8); }
+.admin-form .form-group input, .admin-form .form-group textarea, .admin-form .form-group select {
+  background:rgba(255,255,255,0.12); border-color:rgba(255,255,255,0.2); color:#fff;
+}
+.admin-form .form-group input::placeholder, .admin-form .form-group textarea::placeholder { color:rgba(255,255,255,0.4); }
+.admin-form .form-group input:focus, .admin-form .form-group textarea:focus, .admin-form .form-group select:focus {
+  border-color:rgba(255,255,255,0.5); background:rgba(255,255,255,0.18);
+  box-shadow:0 0 0 4px rgba(255,255,255,0.08);
+}
+.admin-form .form-group select option { background:#2d1b3d; color:#fff; }
+
+.admin-items { display:grid; gap:1rem; }
+.admin-item {
+  background:rgba(255,255,255,0.08); border-radius:var(--radius-sm); padding:1rem 1.5rem;
+  display:flex; align-items:center; justify-content:space-between; gap:1rem;
+  border:1px solid rgba(255,255,255,0.1);
+}
+.admin-item-info h4 { color:#fff; font-size:0.95rem; margin-bottom:0.2rem; }
+.admin-item-info p { color:rgba(255,255,255,0.6); font-size:0.8rem; }
+.admin-item-actions { display:flex; gap:0.5rem; }
+.btn-delete {
+  background:rgba(255,80,80,0.2); color:#ff8080; border:1px solid rgba(255,80,80,0.3);
+  padding:6px 14px; border-radius:8px; font-size:0.8rem; cursor:pointer; font-family:'Poppins',sans-serif;
+  transition:all 0.2s;
+}
+.btn-delete:hover { background:rgba(255,80,80,0.35); }
+
+/* ========== LOGIN ========== */
+#loginSection {
+  display:none; position:fixed; inset:0; z-index:2000;
+  background:rgba(20,10,35,0.85); backdrop-filter:blur(8px);
+  align-items:center; justify-content:center;
+}
+.login-card {
+  background:#fff; border-radius:24px; padding:3rem;
+  max-width:400px; width:90%; text-align:center;
+  box-shadow:0 30px 80px rgba(0,0,0,0.3);
+  animation: popIn 0.4s cubic-bezier(0.175,0.885,0.32,1.275) forwards;
+}
+@keyframes popIn { from{transform:scale(0.7);opacity:0} to{transform:scale(1);opacity:1} }
+.login-card .logo-text { font-size:2rem; display:block; margin-bottom:0.5rem; }
+.login-card h3 { color:var(--text-light); font-size:1rem; font-weight:400; margin-bottom:2rem; }
+.google-btn {
+  width:100%; padding:14px; border-radius:12px;
+  border:2px solid #e0e0e0; background:#fff; cursor:pointer;
+  display:flex; align-items:center; justify-content:center; gap:12px;
+  font-family:'Poppins',sans-serif; font-size:0.95rem; font-weight:500;
+  color:#333; transition:all 0.25s ease;
+}
+.google-btn:hover { border-color:#ccc; box-shadow:0 4px 15px rgba(0,0,0,0.1); transform:translateY(-2px); }
+.google-btn svg { width:20px; height:20px; }
+.login-close {
+  position:absolute; top:1rem; right:1rem;
+  width:36px;height:36px; border-radius:50%; background:rgba(255,255,255,0.2);
+  border:none; cursor:pointer; font-size:1.2rem; color:#fff;
+  display:flex;align-items:center;justify-content:center; transition:0.2s;
+}
+.login-close:hover { background:rgba(255,255,255,0.35); }
+.login-card .note { font-size:0.78rem; color:#999; margin-top:1rem; }
+
+/* ========== FOOTER ========== */
+footer {
+  background: linear-gradient(135deg,#2d1b3d,#4a1060);
+  color:rgba(255,255,255,0.7); text-align:center;
+  padding:3rem 2rem 2rem;
+}
+footer .footer-logo { font-family:'Fredoka One',cursive; font-size:2rem; color:#fff; margin-bottom:0.5rem; }
+footer p { font-size:0.85rem; margin-bottom:0.3rem; }
+footer .footer-links { display:flex; justify-content:center; gap:1.5rem; margin:1.2rem 0; flex-wrap:wrap; }
+footer .footer-links a { color:rgba(255,255,255,0.6); text-decoration:none; font-size:0.85rem; transition:color 0.2s; }
+footer .footer-links a:hover { color:#fff; }
+footer .divider { border:none; border-top:1px solid rgba(255,255,255,0.1); margin:1.5rem 0; }
+footer .copy { font-size:0.8rem; color:rgba(255,255,255,0.4); }
+
+/* ========== RESPONSIVE ========== */
+@media(max-width:900px) {
+  .hero-content { grid-template-columns:1fr; gap:2rem; }
+  .hero-visual { order:-1; }
+  .about-grid, .languages-layout, .contact-layout { grid-template-columns:1fr; gap:2rem; }
+  .form-row { grid-template-columns:1fr; }
+}
+@media(max-width:768px) {
+  .nav-links { display:none; flex-direction:column; position:absolute; top:70px; left:0; right:0; background:#fff; padding:1rem; box-shadow:0 10px 30px rgba(0,0,0,0.1); border-radius:0 0 16px 16px; }
+  .nav-links.open { display:flex; }
+  .hamburger { display:flex; }
+  .about-services { grid-template-columns:1fr; }
+  .lang-grid { grid-template-columns:1fr 1fr; }
+  .about-float-card { display:none; }
+}
+@media(max-width:480px) {
+  .subjects-grid { grid-template-columns:1fr 1fr; }
+  .lang-grid { grid-template-columns:1fr; }
+  .stats-row { gap:1rem; }
+}
+
+/* ========== ANIMATIONS ========== */
+.fade-in-up {
+  opacity:0; transform:translateY(30px);
+  transition:opacity 0.6s ease, transform 0.6s ease;
+}
+.fade-in-up.visible { opacity:1; transform:translateY(0); }
+
+/* ========== PULSE ========== */
+.pulse-dot {
+  width:10px;height:10px;border-radius:50%;background:#4caf50;
+  display:inline-block; margin-right:6px;
+  animation:pulse 2s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100%{box-shadow:0 0 0 0 rgba(76,175,80,0.4)} 50%{box-shadow:0 0 0 8px rgba(76,175,80,0)} }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a class="logo" href="#home">
+    <div class="logo-icon">✍️</div>
+    <span class="logo-text">SmartNotes</span>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home" class="active"><span class="nav-icon">🏠</span> Home</a></li>
+    <li><a href="#about"><span class="nav-icon">ℹ️</span> About</a></li>
+    <li><a href="#subjects"><span class="nav-icon">📚</span> Subjects</a></li>
+    <li><a href="#languages"><span class="nav-icon">🌐</span> Languages</a></li>
+    <li><a href="#work"><span class="nav-icon">💼</span> Work</a></li>
+    <li><a href="#contact"><span class="nav-icon">✉️</span> Contact</a></li>
+    <li><a href="#" id="adminNavBtn" style="color:var(--purple);font-weight:600;"><span class="nav-icon">🔐</span> Admin</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- SECTION 1: HOME -->
+<section id="home">
+  <div class="hero-bg-shapes">
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+    <div class="shape shape-3"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-text">
+      <div class="hero-badge">🌟 Trusted Learning Platform</div>
+      <h1 class="hero-h1">Welcome to<br><span class="highlight">Smart Notes</span> ✍️</h1>
+      <p class="hero-p">A learning platform made for <strong>students, kids, and teachers</strong> who want clear, simple, and effective handwritten study material. Carefully prepared notes, infographics, presentations, slides, and educational videos to help learners understand faster and prepare confidently for exams.</p>
+      <div class="hero-btns">
+        <a href="#subjects" class="btn btn-primary">📖 Explore Subjects</a>
+        <a href="#contact" class="btn btn-secondary">✉️ Get in Touch</a>
+      </div>
+      <div class="stats-row">
+        <div class="stat"><div class="stat-num">10+</div><div class="stat-label">Subjects</div></div>
+        <div class="stat"><div class="stat-num">4</div><div class="stat-label">Languages</div></div>
+        <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Handwritten</div></div>
+        <div class="stat"><div class="stat-num">⚡</div><div class="stat-label">On-Time Delivery</div></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-img-card">
+        <div class="hero-illustration">
+          <svg class="notebook-svg" viewBox="0 0 280 280" xmlns="http://www.w3.org/2000/svg">
+            <!-- Notebook body -->
+            <rect x="40" y="30" width="180" height="220" rx="14" fill="#fff" stroke="#d0b0f0" stroke-width="2"/>
+            <!-- Spiral rings -->
+            <circle cx="68" cy="30" r="10" fill="none" stroke="#c080e0" stroke-width="3.5"/>
+            <circle cx="100" cy="30" r="10" fill="none" stroke="#c080e0" stroke-width="3.5"/>
+            <circle cx="132" cy="30" r="10" fill="none" stroke="#c080e0" stroke-width="3.5"/>
+            <circle cx="164" cy="30" r="10" fill="none" stroke="#c080e0" stroke-width="3.5"/>
+            <circle cx="196" cy="30" r="10" fill="none" stroke="#c080e0" stroke-width="3.5"/>
+            <!-- Ruling lines -->
+            <line x1="60" y1="75" x2="220" y2="75" stroke="#e0d0f0" stroke-width="1.5"/>
+            <line x1="60" y1="100" x2="220" y2="100" stroke="#e0d0f0" stroke-width="1.5"/>
+            <line x1="60" y1="125" x2="220" y2="125" stroke="#e0d0f0" stroke-width="1.5"/>
+            <line x1="60" y1="150" x2="220" y2="150" stroke="#e0d0f0" stroke-width="1.5"/>
+            <line x1="60" y1="175" x2="220" y2="175" stroke="#e0d0f0" stroke-width="1.5"/>
+            <line x1="60" y1="200" x2="220" y2="200" stroke="#e0d0f0" stroke-width="1.5"/>
+            <!-- Writing text lines -->
+            <rect x="60" y="67" width="130" height="6" rx="3" fill="#c080e0" opacity="0.5"/>
+            <rect x="60" y="92" width="100" height="5" rx="2.5" fill="#9060c0" opacity="0.35"/>
+            <rect x="60" y="117" width="120" height="5" rx="2.5" fill="#9060c0" opacity="0.35"/>
+            <rect x="60" y="142" width="80" height="5" rx="2.5" fill="#9060c0" opacity="0.35"/>
+            <rect x="60" y="167" width="110" height="5" rx="2.5" fill="#9060c0" opacity="0.35"/>
+            <!-- Star doodle -->
+            <text x="190" y="165" font-size="22" fill="#f080a0">★</text>
+            <!-- Pen -->
+            <g transform="translate(170,185) rotate(-30)">
+              <rect x="-4" y="-40" width="8" height="50" rx="2" fill="#5b1a8a"/>
+              <polygon points="-4,10 4,10 0,22" fill="#c080e0"/>
+              <rect x="-4" y="-40" width="8" height="8" rx="2" fill="#c0a000"/>
+            </g>
+            <!-- Math formula -->
+            <text x="62" y="220" font-size="11" fill="#7a40b0" opacity="0.7" font-family="serif">E = mc²  •  H₂O  •  A²+B²=C²</text>
+          </svg>
+        </div>
+        <div class="hero-card-text">
+          <h3>Handwritten Excellence ✨</h3>
+          <p>Clear, beautiful notes crafted for real understanding</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 2: ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid fade-in-up">
+      <div class="about-visual">
+        <div class="about-main-img">
+          <svg width="260" height="260" viewBox="0 0 260 260" xmlns="http://www.w3.org/2000/svg">
+            <!-- Laptop -->
+            <rect x="40" y="90" width="180" height="110" rx="8" fill="#5b1a8a" opacity="0.9"/>
+            <rect x="50" y="100" width="160" height="90" rx="4" fill="#f0e0ff"/>
+            <!-- Screen content -->
+            <rect x="60" y="110" width="100" height="6" rx="3" fill="#c080e0"/>
+            <rect x="60" y="122" width="75" height="4" rx="2" fill="#9060c0" opacity="0.5"/>
+            <rect x="60" y="132" width="90" height="4" rx="2" fill="#9060c0" opacity="0.5"/>
+            <!-- Chart on screen -->
+            <rect x="150" y="108" width="12" height="30" rx="2" fill="#e040a0"/>
+            <rect x="166" y="118" width="12" height="20" rx="2" fill="#a040e0"/>
+            <rect x="182" y="113" width="12" height="25" rx="2" fill="#40a0e0"/>
+            <!-- Keyboard -->
+            <rect x="30" y="200" width="200" height="14" rx="5" fill="#7040a0"/>
+            <rect x="85" y="204" width="90" height="6" rx="3" fill="#9060c0"/>
+            <!-- Floating icons -->
+            <circle cx="20" cy="80" r="18" fill="#ffe0f0" stroke="#f080a0" stroke-width="1.5"/>
+            <text x="11" y="86" font-size="16">📝</text>
+            <circle cx="240" cy="130" r="18" fill="#e0f0ff" stroke="#80b0f0" stroke-width="1.5"/>
+            <text x="231" y="136" font-size="16">📊</text>
+            <circle cx="30" cy="170" r="16" fill="#e0fff0" stroke="#80d0a0" stroke-width="1.5"/>
+            <text x="22" y="176" font-size="14">🎓</text>
+          </svg>
+        </div>
+        <div class="about-float-card">
+          <div class="icon">🎯</div>
+          <div>
+            <h4>Goal Oriented</h4>
+            <p>Clear & Affordable Learning</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="section-tag about-tag">About Us</div>
+        <h2 class="section-title">What is <span style="background:linear-gradient(135deg,var(--purple),var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Smart Notes?</span></h2>
+        <p class="section-sub">Smart Notes provides beautifully crafted handwritten study materials for all levels of education — school, college, university, and competitive exams. Our goal is to make learning <strong>simple, clear, and affordable</strong>.</p>
+        <div class="about-services">
+          <div class="service-card">
+            <div class="service-icon">📝</div>
+            <h4>Handwritten Notes</h4>
+            <p>Clear, neat handwritten notes for all subjects and levels</p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">📊</div>
+            <h4>Infographics</h4>
+            <p>Visual summaries to understand complex topics quickly</p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">🖼️</div>
+            <h4>Presentations & Slides</h4>
+            <p>Structured slides for topics, projects and exam prep</p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">📈</div>
+            <h4>Pictographs</h4>
+            <p>Data visualization and diagrams for easier recall</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3: SUBJECTS -->
+<section id="subjects">
+  <div class="container">
+    <div class="section-header fade-in-up" style="text-align:center">
+      <div class="section-tag subj-tag">Subjects</div>
+      <h2 class="section-title">All Subjects <span style="background:linear-gradient(135deg,var(--pink),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Covered</span></h2>
+      <p class="section-sub" style="margin:0 auto">All topics covered under each subject for school, college, university & competitive exams</p>
+    </div>
+    <div class="subjects-grid fade-in-up">
+      <div class="subj-card"><div class="subj-icon-bg">🔢</div><h3>Mathematics</h3><p>All chapters & formulas</p></div>
+      <div class="subj-card"><div class="subj-icon-bg">🔬</div><h3>Science</h3><p>Physics, Biology & more</p></div>
+      <div class="subj-card"><div class="subj-icon-bg">📖</div><h3>English</h3><p>Grammar, Literature & Writing</p></div>
+      <div class="subj-card"><div class="subj-icon-bg">🗣️</div><h3>Hindi</h3><p>व्याकरण और साहित्य</p></div>
+      <div class="subj-card"><div class="subj-icon-bg">🌍</div><h3>Social Studies</h3><p>Complete curriculum covered</p></div>
+      <div class="subj-card"><div class="subj-icon-bg">🏛️</div><h3>History</h3><p>Ancient to Modern history</p></div>
+      <div class="subj-card"><div class="subj-icon-bg">🗺️</div><h3>Geography</h3><p>Maps, climate & resources</p></div>
+      <div class="subj-card"><div class="subj-icon-bg">🏛️</div><h3>Political Science</h3><p>Constitution, governance & polity</p></div>
+      <div class="subj-card"><div class="subj-icon-bg">💼</div><h3>Business Studies</h3><p>Management, commerce & finance</p></div>
+      <div class="subj-card" style="grid-column:span 1">
+        <div class="subj-icon-bg">⚗️</div>
+        <h3>Chemistry</h3>
+        <p>All branches covered</p>
+        <div class="chem-subtopics">
+          <span class="chem-pill">Physical Chemistry</span>
+          <span class="chem-pill">Organic Chemistry</span>
+          <span class="chem-pill">Inorganic Chemistry</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 4: LANGUAGES -->
+<section id="languages">
+  <div class="container">
+    <div class="languages-layout fade-in-up">
+      <div>
+        <div class="section-tag lang-tag">Languages</div>
+        <h2 class="section-title">Available in <span style="background:linear-gradient(135deg,var(--green),#40c090);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Your Language</span></h2>
+        <p class="section-sub">Study materials are available in multiple languages for student comfort. Notes are delivered on time — always!</p>
+        <div class="delivery-badge">
+          <span class="pulse-dot"></span>
+          ⚡ Notes delivered on time, every time!
+        </div>
+        <div class="lang-grid">
+          <div class="lang-card"><div class="lang-flag">🇬🇧</div><h3>English</h3><p>International medium, all levels</p></div>
+          <div class="lang-card"><div class="lang-flag">🇮🇳</div><h3>Hindi</h3><p>हिंदी में स्पष्ट नोट्स</p></div>
+          <div class="lang-card"><div class="lang-flag">🌾</div><h3>Punjabi</h3><p>ਪੰਜਾਬੀ ਵਿੱਚ ਸਪੱਸ਼ਟ ਨੋਟਸ</p></div>
+          <div class="lang-card"><div class="lang-flag">🐟</div><h3>Bengali</h3><p>বাংলায় স্পষ্ট নোট</p></div>
+        </div>
+      </div>
+      <div class="lang-visual">
+        <svg width="280" height="280" viewBox="0 0 280 280" xmlns="http://www.w3.org/2000/svg">
+          <!-- Globe -->
+          <circle cx="140" cy="140" r="100" fill="none" stroke="#0d6e4e" stroke-width="2" opacity="0.4"/>
+          <circle cx="140" cy="140" r="70" fill="#e0fff0" stroke="#0d6e4e" stroke-width="2"/>
+          <!-- Continents simplified -->
+          <ellipse cx="125" cy="125" rx="28" ry="18" fill="#40c090" opacity="0.7"/>
+          <ellipse cx="165" cy="155" rx="22" ry="14" fill="#40c090" opacity="0.7"/>
+          <ellipse cx="110" cy="160" rx="12" ry="18" fill="#40c090" opacity="0.6"/>
+          <!-- Latitude lines -->
+          <line x1="70" y1="140" x2="210" y2="140" stroke="#0d6e4e" stroke-width="1" opacity="0.3"/>
+          <ellipse cx="140" cy="140" rx="70" ry="20" fill="none" stroke="#0d6e4e" stroke-width="1" opacity="0.3"/>
+          <!-- Language bubbles -->
+          <circle cx="55" cy="70" r="28" fill="#fff" stroke="#0d6e4e" stroke-width="2"/>
+          <text x="47" y="75" font-size="11" fill="#0d6e4e" font-weight="bold">English</text>
+          <circle cx="220" cy="80" r="24" fill="#fff" stroke="#5b1a8a" stroke-width="2"/>
+          <text x="209" y="75" font-size="10" fill="#5b1a8a" font-weight="bold">हिंदी</text>
+          <circle cx="55" cy="200" r="26" fill="#fff" stroke="#c0185a" stroke-width="2"/>
+          <text x="42" y="205" font-size="9.5" fill="#c0185a" font-weight="bold">ਪੰਜਾਬੀ</text>
+          <circle cx="218" cy="200" r="26" fill="#fff" stroke="#1a5fa3" stroke-width="2"/>
+          <text x="207" y="205" font-size="9.5" fill="#1a5fa3" font-weight="bold">বাংলা</text>
+          <!-- Connector lines -->
+          <line x1="80" y1="85" x2="110" y2="115" stroke="#0d6e4e" stroke-width="1" stroke-dasharray="3,3" opacity="0.5"/>
+          <line x1="197" y1="93" x2="170" y2="120" stroke="#5b1a8a" stroke-width="1" stroke-dasharray="3,3" opacity="0.5"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 5: WORK -->
+<section id="work">
+  <div class="container">
+    <div class="section-header fade-in-up" style="text-align:center">
+      <div class="section-tag work-tag">Portfolio</div>
+      <h2 class="section-title">Our <span style="background:linear-gradient(135deg,var(--purple),var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Work 💼</span></h2>
+      <p class="section-sub" style="margin:0 auto">Browse our collection of notes, slides, and pictographs</p>
+    </div>
+    <div class="work-filter fade-in-up">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="notes">📝 Notes</button>
+      <button class="filter-btn" data-filter="slides">🖥️ Slides</button>
+      <button class="filter-btn" data-filter="pictographs">📊 Pictographs</button>
+    </div>
+    <div class="work-grid fade-in-up" id="workGrid">
+      <div class="work-empty">
+        <div class="empty-icon">📂</div>
+        <h3 style="color:var(--text-light);margin-bottom:0.5rem">No work items yet</h3>
+        <p>The admin will add notes, slides, and pictographs soon. Check back later!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 6: CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="section-header fade-in-up" style="text-align:center">
+      <div class="section-tag contact-tag">Contact</div>
+      <h2 class="section-title">Get In <span style="background:linear-gradient(135deg,var(--pink),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Touch ✉️</span></h2>
+      <p class="section-sub" style="margin:0 auto">Have a question or want to place an order? Reach out — we'd love to help!</p>
+    </div>
+    <div class="contact-layout fade-in-up">
+      <div>
+        <div class="contact-info-card">
+          <h3 style="font-family:'Fredoka One',cursive;font-size:1.3rem;margin-bottom:0.5rem;color:var(--text)">Contact Information</h3>
+          <p style="font-size:0.9rem;color:var(--text-light)">Reach out to us anytime — we respond quickly!</p>
+          <div class="contact-email-box">
+            <span class="icon">📧</span>
+            <div>
+              <div style="font-size:0.75rem;color:var(--text-light);margin-bottom:2px">Email Us At</div>
+              <a href="mailto:smartnotes2285@gmail.com">smartnotes2285@gmail.com</a>
+            </div>
+          </div>
+          <div class="contact-details">
+            <div class="detail-item"><span>📝</span> Handwritten notes on demand</div>
+            <div class="detail-item"><span>⚡</span> Fast & on-time delivery</div>
+            <div class="detail-item"><span>🌐</span> Available in 4 languages</div>
+            <div class="detail-item"><span>🎓</span> School to Competitive Exams</div>
+            <div class="detail-item"><span>💰</span> Simple, clear & affordable</div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form-card">
+        <h3>Send Us a Message 💬</h3>
+        <form id="contactForm" onsubmit="submitForm(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fname">Full Name *</label>
+              <input type="text" id="fname" placeholder="Your name" required>
+            </div>
+            <div class="form-group">
+              <label for="femail">Email Address *</label>
+              <input type="email" id="femail" placeholder="your@email.com" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fphone">Phone Number</label>
+              <input type="tel" id="fphone" placeholder="+91 XXXXX XXXXX">
+            </div>
+            <div class="form-group">
+              <label for="fsubject">Subject *</label>
+              <select id="fsubject" required>
+                <option value="">Select a subject</option>
+                <option>Mathematics</option><option>Science</option><option>English</option>
+                <option>Hindi</option><option>Chemistry</option><option>History</option>
+                <option>Geography</option><option>Political Science</option>
+                <option>Business Studies</option><option>Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="fmsg">Your Message *</label>
+            <textarea id="fmsg" placeholder="Tell us what notes you need, your class level, preferred language..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;border-radius:12px;">
+            📤 Send Message
+          </button>
+          <div id="successMsg">✅ Thank you! Your message has been sent successfully. We will contact you soon.</div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ADMIN SECTION -->
+<section id="adminSection">
+  <div class="admin-container">
+    <div class="admin-header">
+      <h2>🛡️ Admin Dashboard</h2>
+      <div class="admin-user">
+        <div class="avatar">👤</div>
+        <div>
+          <div id="adminEmail" style="color:#fff;font-weight:600;font-size:0.9rem">smartnotes2285@gmail.com</div>
+          <div style="font-size:0.75rem">Website Owner</div>
+        </div>
+        <button onclick="adminLogout()" class="btn-delete" style="margin-left:10px">Logout</button>
+      </div>
+    </div>
+
+    <div class="admin-form">
+      <h3>➕ Add New Work Item</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Title *</label>
+          <input type="text" id="wTitle" placeholder="e.g. Trigonometry Notes Class 10">
+        </div>
+        <div class="form-group">
+          <label>Category *</label>
+          <select id="wCat">
+            <option value="notes">📝 Notes</option>
+            <option value="slides">🖥️ Slides</option>
+            <option value="pictographs">📊 Pictographs</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Description *</label>
+        <textarea id="wDesc" style="height:80px" placeholder="Brief description of this work item..."></textarea>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Link / URL (optional)</label>
+          <input type="url" id="wLink" placeholder="https://drive.google.com/...">
+        </div>
+        <div class="form-group">
+          <label>Emoji Icon</label>
+          <input type="text" id="wEmoji" placeholder="e.g. 📐" maxlength="4">
+        </div>
+      </div>
+      <button class="btn btn-primary" onclick="addWorkItem()" style="border-radius:12px">➕ Add Item</button>
+    </div>
+
+    <div>
+      <h3 style="color:rgba(255,255,255,0.9);font-family:'Fredoka One',cursive;margin-bottom:1rem">📋 Manage Work Items</h3>
+      <div class="admin-items" id="adminItemsList">
+        <p style="color:rgba(255,255,255,0.5);text-align:center;padding:2rem">No items yet. Add your first work item above!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOGIN MODAL -->
+<div id="loginSection" style="display:none">
+  <div style="position:relative">
+    <button class="login-close" onclick="closeLogin()">✕</button>
+    <div class="login-card">
+      <div class="logo-icon" style="margin:0 auto 1rem;width:60px;height:60px;font-size:30px">✍️</div>
+      <span class="logo-text" style="font-family:'Fredoka One',cursive;font-size:2rem;background:linear-gradient(135deg,var(--purple),var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">SmartNotes</span>
+      <h3>Admin Panel Login</h3>
+      <button class="google-btn" onclick="googleSignIn()">
+        <svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+        Sign in with Google
+      </button>
+      <p class="note">🔒 Only the authorized Gmail account can access the admin panel. Secure OAuth authentication.</p>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">✍️ SmartNotes</div>
+  <p>Clear • Simple • Affordable Learning for Everyone</p>
+  <div class="footer-links">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#subjects">Subjects</a>
+    <a href="#languages">Languages</a>
+    <a href="#work">Work</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <hr class="divider">
+  <p class="copy">© 2025 SmartNotes. Made with ❤️ for learners everywhere. | smartnotes2285@gmail.com</p>
+</footer>
+
+<script>
+// ============ NAV ============
+const hamburger = document.getElementById('hamburger');
+const navLinks = document.getElementById('navLinks');
+hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+
+// Highlight active nav on scroll
+const sections = document.querySelectorAll('section[id]');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 100) current = s.id; });
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.classList.remove('active');
+    if (a.getAttribute('href') === '#' + current) a.classList.add('active');
+  });
+});
+
+// ============ FADE IN ============
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-in-up').forEach(el => observer.observe(el));
+
+// ============ WORK FILTER ============
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const filter = btn.dataset.filter;
+    document.querySelectorAll('.work-card').forEach(card => {
+      if (filter === 'all' || card.dataset.cat === filter) card.style.display = '';
+      else card.style.display = 'none';
+    });
+  });
+});
+
+// ============ WORK ITEMS DATA ============
+let workItems = JSON.parse(localStorage.getItem('smartnotes_work') || '[]');
+function renderWorkGrid() {
+  const grid = document.getElementById('workGrid');
+  if (!workItems.length) {
+    grid.innerHTML = `<div class="work-empty"><div class="empty-icon">📂</div><h3 style="color:var(--text-light);margin-bottom:0.5rem">No work items yet</h3><p>The admin will add notes, slides, and pictographs soon. Check back later!</p></div>`;
+    return;
+  }
+  grid.innerHTML = workItems.map((item,i) => {
+    const catClass = item.category === 'notes' ? 'work-img-notes cat-notes' : item.category === 'slides' ? 'work-img-slides cat-slides' : 'work-img-pictographs cat-pictographs';
+    const catLabel = item.category === 'notes' ? '📝 Notes' : item.category === 'slides' ? '🖥️ Slides' : '📊 Pictographs';
+    const catTag = item.category === 'notes' ? 'cat-notes' : item.category === 'slides' ? 'cat-slides' : 'cat-pictographs';
+    const imgClass = item.category === 'notes' ? 'work-img-notes' : item.category === 'slides' ? 'work-img-slides' : 'work-img-pictographs';
+    return `<div class="work-card" data-cat="${item.category}">
+      <div class="work-img ${imgClass}">${item.emoji || (item.category==='notes'?'📝':item.category==='slides'?'🖥️':'📊')}</div>
+      <div class="work-body">
+        <span class="work-cat ${catTag}">${catLabel}</span>
+        <h4>${item.title}</h4>
+        <p>${item.description}</p>
+        ${item.link ? `<a href="${item.link}" target="_blank" style="display:inline-block;margin-top:0.6rem;font-size:0.8rem;color:var(--purple);font-weight:600;">🔗 View / Download</a>` : ''}
+      </div>
+    </div>`;
+  }).join('');
+}
+function renderAdminList() {
+  const list = document.getElementById('adminItemsList');
+  if (!workItems.length) { list.innerHTML = '<p style="color:rgba(255,255,255,0.5);text-align:center;padding:2rem">No items yet. Add your first work item above!</p>'; return; }
+  list.innerHTML = workItems.map((item,i) => `
+    <div class="admin-item">
+      <div class="admin-item-info">
+        <h4>${item.emoji || ''} ${item.title}</h4>
+        <p>${item.category} — ${item.description.substring(0,60)}...</p>
+      </div>
+      <div class="admin-item-actions">
+        <button class="btn-delete" onclick="deleteItem(${i})">🗑️ Delete</button>
+      </div>
+    </div>`).join('');
+}
+function addWorkItem() {
+  const title = document.getElementById('wTitle').value.trim();
+  const cat = document.getElementById('wCat').value;
+  const desc = document.getElementById('wDesc').value.trim();
+  const link = document.getElementById('wLink').value.trim();
+  const emoji = document.getElementById('wEmoji').value.trim();
+  if (!title || !desc) { alert('Please fill in title and description.'); return; }
+  workItems.push({ title, category: cat, description: desc, link, emoji });
+  localStorage.setItem('smartnotes_work', JSON.stringify(workItems));
+  document.getElementById('wTitle').value = '';
+  document.getElementById('wDesc').value = '';
+  document.getElementById('wLink').value = '';
+  document.getElementById('wEmoji').value = '';
+  renderWorkGrid(); renderAdminList();
+  alert('✅ Work item added successfully!');
+}
+function deleteItem(i) {
+  if (!confirm('Delete this item?')) return;
+  workItems.splice(i,1);
+  localStorage.setItem('smartnotes_work', JSON.stringify(workItems));
+  renderWorkGrid(); renderAdminList();
+}
+renderWorkGrid();
+
+// ============ ADMIN AUTH ============
+let isAdmin = false;
+const ADMIN_EMAIL = 'smartnotes2285@gmail.com';
+document.getElementById('adminNavBtn').addEventListener('click', (e) => {
+  e.preventDefault();
+  if (isAdmin) {
+    document.getElementById('adminSection').style.display = 'block';
+    renderAdminList();
+    document.getElementById('adminSection').scrollIntoView({behavior:'smooth'});
+  } else {
+    document.getElementById('loginSection').style.display = 'flex';
+  }
+});
+function closeLogin() { document.getElementById('loginSection').style.display = 'none'; }
+function googleSignIn() {
+  // Simulated Google OAuth — in production, replace with real Firebase/Google OAuth
+  const email = prompt('🔐 Google Sign-In Simulation\n\nEnter your Gmail address to authenticate:');
+  if (!email) return;
+  if (email.trim().toLowerCase() === ADMIN_EMAIL) {
+    isAdmin = true;
+    document.getElementById('adminEmail').textContent = email.trim();
+    closeLogin();
+    document.getElementById('adminSection').style.display = 'block';
+    renderAdminList();
+    setTimeout(() => document.getElementById('adminSection').scrollIntoView({behavior:'smooth'}), 100);
+    alert('✅ Welcome! You are now logged in as the admin.');
+  } else {
+    alert('❌ Access Denied. Only the authorized account (smartnotes2285@gmail.com) can access the admin panel.');
+  }
+}
+function adminLogout() {
+  isAdmin = false;
+  document.getElementById('adminSection').style.display = 'none';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ============ CONTACT FORM ============
+function submitForm(e) {
+  e.preventDefault();
+  const name = document.getElementById('fname').value.trim();
+  const email = document.getElementById('femail').value.trim();
+  const subject = document.getElementById('fsubject').value;
+  const msg = document.getElementById('fmsg').value.trim();
+  // Basic spam validation
+  if (name.length < 2) { alert('Please enter a valid name.'); return; }
+  if (!email.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)) { alert('Please enter a valid email address.'); return; }
+  if (!subject) { alert('Please select a subject.'); return; }
+  if (msg.length < 10) { alert('Please write a message of at least 10 characters.'); return; }
+  // In production: connect to a backend (EmailJS, Formspree, etc.) to send email to smartnotes2285@gmail.com
+  document.getElementById('successMsg').style.display = 'block';
+  document.getElementById('contactForm').reset();
+  setTimeout(() => { document.getElementById('successMsg').style.display = 'none'; }, 6000);
+}
+
+// ============ SMOOTH NAV CLOSE ============
+navLinks.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => navLinks.classList.remove('open'));
+});
+</script>
+</body>
+</html>
